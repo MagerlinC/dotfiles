@@ -1,6 +1,8 @@
 tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git"
 tap "isen-ng/dotnet-sdk-versions"
 tap "jmhobbs/parrot"
+# Cross-platform make
+brew "cmake"
 # Apjanke's fork of the classic cowsay project
 brew "cowsay"
 # Secure runtime for JavaScript and TypeScript
@@ -21,6 +23,8 @@ brew "ffmpeg"
 brew "fzf"
 # Distributed revision control system
 brew "git"
+# Official command-line tool for Gitea
+brew "gitea-cli"
 # GNU Privacy Guard (OpenPGP)
 brew "gnupg"
 # Simple terminal UI for git commands
@@ -35,6 +39,8 @@ brew "node"
 brew "ollama"
 # Swiss-army knife of markup format conversion
 brew "pandoc"
+# Pinentry for GPG on Mac
+brew "pinentry-mac"
 # Execute binaries from Python packages in isolated environments
 brew "pipx"
 # Fast, disk space efficient package manager
@@ -71,6 +77,10 @@ brew "zsh"
 brew "zsh-syntax-highlighting"
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
+# Multi-track audio editor and recorder
+cask "audacity"
+# Anthropic's official Claude AI desktop app
+cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code@latest"
 # Voice and text chat software
@@ -79,7 +89,9 @@ cask "discord"
 cask "docker-desktop"
 # Developer platform
 cask "dotnet-sdk"
+# 0xProto patched with Nerd Fonts developer icons
 cask "font-0xproto-nerd-font"
+# Fira Code patched with Nerd Fonts developer icons
 cask "font-fira-code-nerd-font"
 # Trims video and audio files losslessly
 cask "losslesscut"
@@ -99,6 +111,8 @@ cask "proton-mail"
 cask "rider"
 # Team communication and collaboration software
 cask "slack"
+# File sharing network
+cask "soulseek"
 # Music streaming service
 cask "spotify"
 # Mesh VPN based on WireGuard
@@ -109,6 +123,8 @@ cask "thunderbird"
 cask "vlc"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
 cask "wezterm@nightly"
+# Connect to Windows
+cask "windows-app"
 # Multiplayer code editor
 cask "zed"
 # Gecko based web browser
@@ -117,3 +133,4 @@ cargo "tauri-cli"
 npm "@zed-industries/claude-code-acp"
 npm "ts-node"
 npm "typescript-language-server"
+npm "ws"

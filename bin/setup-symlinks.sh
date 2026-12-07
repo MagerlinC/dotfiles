@@ -27,5 +27,9 @@ ln -nfs ~/dotfiles/.markdownlint-cli2.yaml ~/.markdownlint-cli2.yaml
 
 mkdir ~/.config/eza && ln -nfs ~/dotfiles/eza-catppuccin-theme.yml ~/.config/eza/theme.yml
 
+# OpenCode
+mkdir -p ~/.config/opencode
+ln -nfs ~/dotfiles/opencode/AGENTS.md ~/.config/opencode/AGENTS.md
+
 # initialize new settings
 source ~/.zshrc
