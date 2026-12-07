@@ -16,14 +16,14 @@ clangd is installed automatically by OpenCode the first time it opens a C++ file
 
 ## Setup
 
-1. Open `opencode.json` in a text editor and replace the two placeholders with the URL and key:
+1. Download or copy the contents of `opencode.json` into a text editor and replace the two placeholders with the URL and key of your AI model:
 
    ```json
    "baseURL": "http://your-server:4000/v1",
    "apiKey": "your-key"
    ```
 
-2. Copy `opencode.json` and `AGENTS.md` to **one** of these folders (create it if it doesn't exist):
+2. Move your modified `opencode.json` file to **one** of these folders (create it if it doesn't exist):
 
    | Applies to | macOS / Linux | Windows |
    | --- | --- | --- |
@@ -32,7 +32,8 @@ clangd is installed automatically by OpenCode the first time it opens a C++ file
 
    If you use a project folder:
    - Add `opencode.json` to the project's `.gitignore`, since it now contains your API key.
-   - If the project already has an `AGENTS.md`, add our lines to it rather than replacing it.
+
+3. Optional: copy `AGENTS.md` into your C++ project if you don't have one already, and modify it to your needs
 
 ## Run
 
