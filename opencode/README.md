@@ -33,7 +33,9 @@ clangd is installed automatically by OpenCode the first time it opens a C++ file
    If you use a project folder:
    - Add `opencode.json` to the project's `.gitignore`, since it now contains your API key.
 
-3. Optional: copy `AGENTS.md` into your C++ project if you don't have one already, and modify it to your needs
+3. (Optional) copy `AGENTS.md` into your C++ project if you don't have one already, and modify it to your needs
+
+- This file gives helpful guidance to your agent, and should describe broad guidelines for development of your project
 
 ## Run
 
