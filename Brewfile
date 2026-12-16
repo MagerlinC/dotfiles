@@ -17,10 +17,14 @@ brew "docker-compose"
 brew "eza"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
+# SDL2 compatibility layer that uses SDL3 behind the scenes
+brew "sdl2-compat"
 # Play, record, convert, and stream select audio and video codecs
 brew "ffmpeg"
 # Command-line fuzzy finder written in Go
 brew "fzf"
+# GitHub command-line tool
+brew "gh"
 # Distributed revision control system
 brew "git"
 # Official command-line tool for Gitea
@@ -37,6 +41,10 @@ brew "neovim"
 brew "node"
 # Create, run, and share large language models (LLMs)
 brew "ollama"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# AI coding agent, built for the terminal
+brew "opencode"
 # Swiss-army knife of markup format conversion
 brew "pandoc"
 # Pinentry for GPG on Mac
@@ -53,10 +61,10 @@ brew "postgresql@14"
 brew "prettier"
 # Prettier daemon
 brew "prettierd"
-# Search tool like grep and The Silver Searcher
-brew "ripgrep"
 # Safe, concurrent, practical language
 brew "rust"
+# Sample multi-channel audio mixer library
+brew "sdl2_mixer"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Easiest, most secure way to use WireGuard and 2FA
@@ -103,6 +111,8 @@ cask "middleclick"
 cask "musescore"
 # Desktop application for Open WebUI
 cask "open-webui"
+# AI coding agent desktop client
+cask "opencode-desktop"
 # Client program for the OpenVPN Access Server
 cask "openvpn-connect"
 # Client for Proton Mail and Proton Calendar
