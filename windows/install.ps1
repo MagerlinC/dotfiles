@@ -4,10 +4,11 @@
 #   .\install.ps1 packages   only install winget packages (packages\winget.txt)
 #   .\install.ps1 font       only install the 0xProto Nerd Font (used by wezterm.lua)
 #   .\install.ps1 git        only write ~\.config\git\platform.gitconfig and hand SSH over to 1Password
+#   .\install.ps1 keyboard   only remap Caps Lock to Escape (admin, takes effect after a restart)
 #   .\install.ps1 link       only link configs (same as .\link.ps1)
 #
 # Safe to re-run: already-installed packages and fonts are skipped.
-param([ValidateSet("all", "packages", "font", "git", "link")][string]$Step = "all")
+param([ValidateSet("all", "packages", "font", "git", "keyboard", "link")][string]$Step = "all")
 $ErrorActionPreference = "Stop"
 
 # Extra installer arguments for packages that need them. The default Build Tools install has
@@ -91,10 +92,28 @@ function Set-GitPlatform {
     }
 }
 
+# Caps Lock -> Escape for every app (and the login screen) via the system-wide Scancode Map.
+# Format: 8-byte header, mapping count incl. terminator, then <new scancode><old scancode> pairs.
+function Set-CapsLockEscape {
+    $key = "HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layout"
+    $map = [byte[]](0,0,0,0, 0,0,0,0, 2,0,0,0, 0x01,0x00,0x3A,0x00, 0,0,0,0)   # Escape (0x01) <- Caps Lock (0x3A)
+    $current = (Get-ItemProperty $key -Name "Scancode Map" -ErrorAction SilentlyContinue)."Scancode Map"
+    if ($current -and -not (Compare-Object $current $map -SyncWindow 0)) { return }
+
+    if (-not (Test-Admin)) {
+        Write-Warning "Remapping Caps Lock to Escape needs an admin shell. Rerun: .\install.ps1 keyboard"
+        return
+    }
+    Write-Host "==> Remapping Caps Lock to Escape (restart to apply)"
+    if ($current) { Write-Warning "replacing an existing Scancode Map: $($current -join ',')" }
+    Set-ItemProperty $key -Name "Scancode Map" -Value $map -Type Binary
+}
+
 switch ($Step) {
     "packages" { Install-Packages }
     "font"     { Install-Font }
     "git"      { Set-GitPlatform }
+    "keyboard" { Set-CapsLockEscape }
     "link"     { & (Join-Path $PSScriptRoot "link.ps1") }
-    "all"      { Install-Packages; Install-Font; Set-GitPlatform; & (Join-Path $PSScriptRoot "link.ps1") }
+    "all"      { Install-Packages; Install-Font; Set-GitPlatform; Set-CapsLockEscape; & (Join-Path $PSScriptRoot "link.ps1") }
 }

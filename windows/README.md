@@ -8,7 +8,7 @@ in `../shared` and are symlinked into place via `links.txt`.
 
 ```
 dotfiles/windows/
-├── install.ps1         # install winget packages, the font and git/SSH settings, then link configs
+├── install.ps1         # install winget packages, the font, git/SSH settings and Caps Lock remap, then link configs
 ├── link.ps1            # symlink links.txt entries into place (backs up anything in the way)
 ├── links.txt           # repo files -> where they go on Windows
 ├── packages/
@@ -33,7 +33,7 @@ cd $HOME\dotfiles\windows
 - Turn on **Developer Mode** (Settings -> System -> For developers) first, or run from an admin shell:
   Windows only lets you create symlinks with one of the two.
 - Run it from an **admin** shell if you can: it lets `install.ps1` disable Windows' own `ssh-agent` service
-  (see Git & SSH). Otherwise it prints the command to run.
+  (see Git & SSH) and remap Caps Lock (see Keyboard). Otherwise it prints what to run instead.
 - `core.autocrlf=false` keeps the shared configs byte-for-byte identical to the other machines
   (Git for Windows converts to CRLF by default).
 - The repo must be at `~\dotfiles`: the shared `gitconfig` points at `~/dotfiles/shared/allowed_signers`.
@@ -66,6 +66,16 @@ tmux has no native Windows build, so `wezterm.lua` has a Windows branch that use
 panes with the same keys as `shared/tmux/tmux-keybindings.conf`: prefix `Ctrl+Space`, then `c` new tab,
 `|` / `-` split, `h j k l` move between panes, `1`-`9` pick a tab, `z` zoom, `x` close pane, `[` copy mode,
 `r` reload config. It also starts `pwsh` and uses the Acrylic backdrop for the transparent background.
+
+## Keyboard
+
+`.\install.ps1 keyboard` (part of the full install) maps Caps Lock to Escape with the system-wide
+`Scancode Map` registry value, so it works in every app and on the login screen without anything running
+in the background. Needs an admin shell and a restart. To undo it, from an admin shell, then restart:
+
+```powershell
+Remove-ItemProperty "HKLM:\SYSTEM\CurrentControlSet\Control\Keyboard Layout" -Name "Scancode Map"
+```
 
 ## Neovim notes
 
