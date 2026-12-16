@@ -1,3 +1,0 @@
-# macOS-only git settings, included from gitconfig via ~/.config/git/platform.gitconfig
-[gpg "ssh"]
-	program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"

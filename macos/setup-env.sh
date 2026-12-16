@@ -1,4 +1,4 @@
-!/bin/zsh
+#!/bin/zsh
 
 OH_MY_ZSH="${HOME}/.oh-my-zsh"
 
@@ -45,6 +45,6 @@ fi
 
 zsh ./bin/brew.sh \
 && zsh ./bin/setup-symlinks.sh \
-&& zsh ./bin/install-tmux-plugins.sh \
+&& zsh ../shared/bin/install-tmux-plugins.sh \
 && zsh ./bin/start-services.sh \
-&& source macos
+&& source defaults.sh

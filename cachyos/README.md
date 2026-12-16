@@ -1,7 +1,7 @@
 # dotfiles / cachyos
 
 CachyOS (Hyprland + Noctalia) gaming desktop. Lives in `cachyos/` of the shared dotfiles repo;
-configs shared with the Mac (nvim, tmux, wezterm, starship, git) stay at the repo root and are
+configs shared with the Mac/Windows (nvim, tmux, wezterm, starship, git) live in `../shared` and are
 linked from here via `shared.txt`.
 Configs live here, are versioned with git, and are symlinked into place with
 [GNU Stow](https://www.gnu.org/software/stow/).
@@ -12,7 +12,7 @@ Configs live here, are versioned with git, and are symlinked into place with
 dotfiles/cachyos/
 ├── install.sh          # install packages, set up system files/services, then link configs
 ├── link.sh             # symlink stow/* and shared.txt entries into $HOME (backs up anything in the way)
-├── shared.txt          # repo-root configs shared with the Mac -> where they go in $HOME
+├── shared.txt          # ../shared configs (shared with the Mac/Windows) -> where they go in $HOME
 ├── packages/
 │   ├── pacman.txt      # official repo packages
 │   └── aur.txt         # AUR packages (installed with paru)
@@ -49,7 +49,7 @@ cd ~/dotfiles/cachyos
 | Enable a system service | add it to `system/services.txt`, run `./install.sh system` |
 | Change a default app | edit `system/default-apps.txt`, run `./install.sh defaults` |
 | Change a file in /etc | put it under `system/etc/` (same path), run `./install.sh system` |
-| Share a config with the Mac | put it at the repo root, add a line to `shared.txt` (and `../bin/setup-symlinks.sh`) |
+| Share a config with the Mac/Windows | put it in `../shared`, add a line to `shared.txt` (and `../macos/bin/setup-symlinks.sh`, `../windows/links.txt`) |
 | Re-link everything | `./link.sh` |
 | Unlink an app | `./link.sh -D <app>` |
 

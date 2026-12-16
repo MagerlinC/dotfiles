@@ -90,7 +90,7 @@ wallpaper_scheme = "m3-tonal-spot"
     builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "kitty", "qt", "alacritty" ]
 
 [wallpaper]
-directory = "/home/magerlin/dotfiles/catpuccin-landscape-bgs"
+directory = "/home/magerlin/dotfiles/shared/wallpapers"
 
     [wallpaper.automation]
     enabled = true

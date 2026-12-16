@@ -27,7 +27,7 @@ dotnet-sdk             # C# for the Godot .NET build (Godot itself: ./install.sh
 # --- communication ---
 discord
 
-# --- shared dev tools (configs at the repo root, shared with the Mac; see shared.txt) ---
+# --- shared dev tools (configs in ../shared, shared with the Mac/Windows; see shared.txt) ---
 neovim
 tmux
 wezterm

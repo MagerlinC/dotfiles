@@ -6,7 +6,7 @@ export PATH="$HOME/.dotnet/tools:$PATH"
 # macOS only
 if [[ "$OSTYPE" == darwin* ]]; then
   export PATH="/opt/homebrew/bin:$PATH" # Homebrew (incl. Python)
-  alias updbrew="rm Brewfile && brew bundle dump"
+  alias updbrew="brew bundle dump --force --file ~/dotfiles/macos/Brewfile"
 fi
 
 alias vim="nvim"
@@ -40,7 +40,7 @@ plugins=(
   zsh-syntax-highlighting
   zsh-autosuggestions
 )
-alias tmuxdev="~/dotfiles/dev-tmux.sh"
+alias tmuxdev="~/dotfiles/shared/bin/dev-tmux.sh"
 
 # zsh-syntax-highlighting
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#667c94"
