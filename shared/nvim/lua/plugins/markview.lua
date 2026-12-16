@@ -2,6 +2,9 @@ return {
   "OXY2DEV/markview.nvim",
   lazy = false,
   opts = {
-    initial_state = false,
+    preview = {
+      -- Off until toggled with :Markview
+      enable = false,
+    },
   },
 };
