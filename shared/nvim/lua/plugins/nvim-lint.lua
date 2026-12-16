@@ -11,7 +11,6 @@ return {
         table.insert(linter.args, 1, npx_args[i])
       end
     end
-    via_npx(lint.linters["markdownlint-cli2"], { "-y", "markdownlint-cli2@0.23.3" })
     local cspell = lint.linters.cspell
     via_npx(cspell, {
       "-y", "-p", "cspell@10.3.5", "-p", "@cspell/dict-da-dk@4.1.2", "cspell",
@@ -19,7 +18,7 @@ return {
     table.insert(cspell.args, "--locale")
     table.insert(cspell.args, "en,da-DK")
 
-    lint.linters_by_ft = { markdown = { "markdownlint-cli2", "cspell" } }
+    lint.linters_by_ft = { markdown = { "cspell" } }
 
     vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
       callback = function() lint.try_lint() end,

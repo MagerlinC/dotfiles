@@ -23,8 +23,6 @@ ln -nfs ~/dotfiles/shared/wezterm ~/.config/wezterm
 
 ln -nfs ~/dotfiles/macos/skhd ~/.config/skhd
 
-ln -nfs ~/dotfiles/.markdownlint-cli2.yaml ~/.markdownlint-cli2.yaml
-
 mkdir -p ~/.config/eza && ln -nfs ~/dotfiles/shared/eza-catppuccin-theme.yml ~/.config/eza/theme.yml
 
 # initialize new settings
