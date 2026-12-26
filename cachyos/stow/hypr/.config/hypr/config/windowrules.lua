@@ -29,9 +29,12 @@ hl.window_rule({
     },
     content          = "game",
     decorate         = false,
+    fullscreen       = true,
     fullscreen_state = 2,
     size             = { "monitor_w", "monitor_h" },
-    sync_fullscreen  = true,
+    -- Don't follow the game's own fullscreen state: Proton games drop it on
+    -- focus loss, which leaves a floating window under the bar.
+    sync_fullscreen  = false,
 })
 hl.window_rule({
     match = {
@@ -127,12 +130,17 @@ hl.layer_rule({
   blur_popups = true,
 })
 
--- Awakened PoE Trade overlay (runs under XWayland via ~/.local/bin/awakened-poe-trade)
+-- Awakened PoE Trade (PoE 1) / Exiled Exchange 2 (PoE 2) overlays, both under XWayland
+-- via ~/.local/bin/awakened-poe-trade and ~/.local/bin/exiled-exchange-2
 hl.window_rule({
-    name     = "awakened-poe-trade",
-    match    = { class = "^(awakened-poe-trade|Awakened PoE Trade)$" },
+    name     = "poe-trade-overlay",
+    match    = { class = "^(awakened-poe-trade|Awakened PoE Trade|exiled-exchange-2|Exiled Exchange 2)$" },
     float    = true,
     pin      = true,
+    -- Invisible full-monitor window that grabs focus whenever PoE is focused,
+    -- stealing keyboard input. Locked by default; Super+G (apt-focus-toggle.sh)
+    -- makes it clickable for the price-check popup / settings.
+    no_focus = true,
     decorate = false,
     no_blur  = true,
     no_shadow = true,

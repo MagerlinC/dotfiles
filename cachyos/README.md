@@ -91,6 +91,13 @@ Anything that was in the way when linking is moved to `~/.dotfiles-backup/<times
 - **Godot** — official 4.6.x .NET binary, pinned in `install.sh` (`GODOT_VERSION`/`GODOT_SHA512`) since the
   repos/AUR only ship the latest release. `./install.sh godot` installs it to `~/.local/opt/godot/<version>`, links
   `~/.local/bin/godot` and writes `~/.local/share/applications/godot.desktop`. C# needs `dotnet-sdk` (pacman.txt).
+- **Path of Building (Wine), TEMPORARY** — Rusty PoB can't load PoB ≥ 2.68 yet (`+=` syntax,
+  [rusty-path-of-building#67](https://github.com/meehl/rusty-path-of-building/issues/67)). `./pob-wine.sh install`
+  runs the Windows portable build in its own prefix under `~/.local/opt/pob-wine`, sharing Rusty's Builds folder.
+  When Rusty is fixed: `./pob-wine.sh uninstall`, delete the script and this note.
+- **Screenshots** — Noctalia captures, `swash` annotates (bindings in `hypr/config/binds.lua`; no Print key).
+  `Super+P` copies a region to the clipboard. `Super+Alt+P` window · `Super+Ctrl+P` monitor open the shot in swash.
+  Add `Shift` to any of them to copy + save to `~/Pictures/Screenshots` without the editor. `Super+Shift+C` picks a color.
 - **Zen browser** — `zen-browser-bin` from the cachyos repo (prebuilt). Default browser via `system/default-apps.txt`,
   `BROWSER` in `uwsm/env`, and `BROWSER` in `hypr/config/variables.lua` (Super+W).
   `mimeapps.list` itself is not symlinked: apps rewrite it in place, which would replace the link with a plain file.

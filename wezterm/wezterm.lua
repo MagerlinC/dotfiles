@@ -31,6 +31,12 @@ config.enable_tab_bar = false
 config.send_composed_key_when_left_alt_is_pressed = true
 config.send_composed_key_when_right_alt_is_pressed = true
 
+-- Disable middle-click paste (primary selection)
+config.mouse_bindings = {
+  { event = { Down = { streak = 1, button = "Middle" } }, mods = "NONE", action = wezterm.action.Nop },
+  { event = { Up = { streak = 1, button = "Middle" } }, mods = "NONE", action = wezterm.action.Nop },
+}
+
 -- Key maps
 local is_mac = wezterm.target_triple:find("darwin") ~= nil
 

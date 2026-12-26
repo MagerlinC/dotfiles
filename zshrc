@@ -51,7 +51,11 @@ source $ZSH/oh-my-zsh.sh
 
 # EZA
 export EZA_CONFIG_DIR="$HOME/.config/eza"
-alias ls="eza --icons --group-directories-first --git --git-ignore"
+# Skipped in Claude Code: without a TTY, eza reads paths from stdin (empty output or hang),
+# and its -t flag is incompatible with GNU ls
+if [[ -z "$CLAUDECODE" ]]; then
+  alias ls="eza --icons --group-directories-first --git --git-ignore"
+fi
 
 # git helpers
 function current_branch () {

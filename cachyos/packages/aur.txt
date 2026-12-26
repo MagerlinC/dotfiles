@@ -6,3 +6,4 @@
 
 # --- gaming tools ---
 rusty-path-of-building # Path of Building (PoE 1 + 2), native runner; PoB itself self-updates in-app
+curseforge             # CurseForge addon manager (WoW); repackages the official .deb

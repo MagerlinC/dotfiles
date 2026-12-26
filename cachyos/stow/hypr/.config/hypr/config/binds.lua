@@ -85,6 +85,7 @@ hl.bind(mainMod .. " + T",          hl.dsp.exec_cmd(launchPrefix .. EDITOR))
 hl.bind(mainMod .. " + C",          hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
 hl.bind("XF86Calculator",           hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
 hl.bind(mainMod .. " + W",          hl.dsp.exec_cmd(launchPrefix .. BROWSER))
+hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("~/.config/hypr/config/apt-focus-toggle.sh")) -- PoE Trade overlay: toggle clickable
 hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. " -e btop"))
 hl.bind(mainMod .. " + Z",          hl.dsp.exec_cmd(noctCall .. "settings-toggle"))
 hl.bind(mainMod .. " + X",          hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center"))
@@ -117,10 +118,23 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(noctCall .. "brightness-down"),
 ---- UTILITIES ----
 -------------------
 
--- Screen Capture
-hl.bind(mainMod .. " + P",     hl.dsp.exec_cmd("hyprpicker -a -n"))
-hl.bind("Print",               hl.dsp.exec_cmd(noctCall .. "screenshot-region"))
-hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(noctCall .. "screenshot-fullscreen"))
+-- Screen Capture (no Print key on this keyboard, so everything hangs off P)
+-- Super+P copies a region straight to the clipboard. The other unshifted ones open the shot in swash
+-- (annotate, then copy/save from there; see [shell.screenshot] in noctalia/config.toml).
+-- SHIFT skips the editor: copy + save straight away.
+local shotDir   = "$HOME/Pictures/Screenshots"
+local quickShot = " --no-pipe-to-command --copy-to-clipboard --save-to-file --directory " .. shotDir
+local function shot(kind)  return hl.dsp.exec_cmd(noctCall .. "screenshot-" .. kind) end
+local function quick(kind) return hl.dsp.exec_cmd("mkdir -p " .. shotDir .. " && " .. noctCall .. "screenshot-" .. kind .. quickShot) end
+hl.bind(mainMod .. " + P",                   hl.dsp.exec_cmd(noctCall .. "screenshot-region --no-pipe-to-command --no-save-to-file --copy-to-clipboard"))
+hl.bind(mainMod .. " + ALT + P",             shot("window"))
+hl.bind(mainMod .. " + CONTROL + P",         shot("fullscreen"))
+hl.bind(mainMod .. " + SHIFT + P",           quick("region"))
+hl.bind(mainMod .. " + SHIFT + ALT + P",     quick("window"))
+hl.bind(mainMod .. " + SHIFT + CONTROL + P", quick("fullscreen"))
+
+-- Color picker
+hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n"))
 
 -- Theming and Wallpaper
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(noctCall .. "panel-toggle wallpaper"))

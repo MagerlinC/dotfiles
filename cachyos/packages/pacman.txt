@@ -9,6 +9,8 @@ paru
 
 # --- desktop plumbing ---
 hyprpolkitagent        # polkit agent: needed for 1Password "unlock with system auth" and GUI sudo prompts
+swash                  # screenshot annotator; Noctalia pipes Super+P shots into it (also pulled in by cachyos-hypr-noctalia)
+hyprpicker             # color picker (Super+Shift+C)
 
 # --- gaming ---
 steam                  # multilib; NVIDIA 32-bit libs (lib32-nvidia-utils) are already installed by CachyOS
@@ -20,6 +22,7 @@ nvtop                  # GPU usage monitor in the terminal
 
 # --- apps ---
 zen-browser-bin        # Zen browser (Firefox-based), prebuilt in the cachyos repo
+audacity               # audio editor
 
 # --- game dev ---
 dotnet-sdk             # C# for the Godot .NET build (Godot itself: ./install.sh godot, pinned to 4.6)
