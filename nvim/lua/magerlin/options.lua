@@ -8,7 +8,7 @@ vim.diagnostic.config({
 local o = vim.o
 o.nu = true
 o.relativenumber = true
-o.clipboard = "unnamed"
+o.clipboard = "unnamedplus"
 
 o.spell = true
 o.spelllang = "en"
