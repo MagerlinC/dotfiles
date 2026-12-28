@@ -1,0 +1,13 @@
+# Symlinks created by .\link.ps1 (configs shared with the Mac/CachyOS, plus Windows-only ones).
+# Format: <path relative to the repo root>  <destination>
+# Destinations are relative to $HOME (%USERPROFILE%) unless they start with an
+# %ENV_VAR% or {Documents} (the real Documents folder, which OneDrive may have moved).
+# Mac-side equivalents are in ../macos/bin/setup-symlinks.sh, CachyOS-side in ../cachyos/shared.txt.
+
+shared/nvim                      %LOCALAPPDATA%\nvim
+shared/wezterm                   .config\wezterm
+shared/starship.toml             .config\starship.toml
+shared/gitconfig                 .gitconfig
+shared/eza-catppuccin-theme.yml  .config\eza\theme.yml
+
+windows/powershell/Microsoft.PowerShell_profile.ps1  {Documents}\PowerShell\Microsoft.PowerShell_profile.ps1

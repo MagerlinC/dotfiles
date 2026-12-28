@@ -8,12 +8,12 @@
 #
 #   ./link.sh            link all packages + the shared configs in shared.txt
 #   ./link.sh kitty fish link only the named packages
-#   ./link.sh shared     link only the shared configs (repo root -> $HOME, see shared.txt)
+#   ./link.sh shared     link only the shared configs (../shared -> $HOME, see shared.txt)
 #   ./link.sh -D kitty   unlink a package (stow -D)
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(dirname "$DOTFILES")"   # shared (Mac + Linux) configs live here
+SHARED="$(dirname "$DOTFILES")/shared"   # configs shared with the Mac/Windows live here
 STOW_DIR="$DOTFILES/stow"
 BACKUP_DIR="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 
@@ -74,11 +74,11 @@ done
 
 if ((link_shared)); then
     while read -r src dest; do
-        [[ -e "$REPO_ROOT/$src" ]] || { echo "shared.txt: $src not found in repo root" >&2; exit 1; }
+        [[ -e "$SHARED/$src" ]] || { echo "shared.txt: $src not found in ../shared" >&2; exit 1; }
         backup "$dest"
         mkdir -p "$(dirname "$HOME/$dest")"
-        ln -sfn "$REPO_ROOT/$src" "$HOME/$dest"
-        echo "LINK: $dest => $REPO_ROOT/$src"
+        ln -sfn "$SHARED/$src" "$HOME/$dest"
+        echo "LINK: $dest => $SHARED/$src"
         pkgs+=("$src")
     done < <(sed -e 's/#.*//' -e '/^[[:space:]]*$/d' "$DOTFILES/shared.txt")
 fi

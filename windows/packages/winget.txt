@@ -1,0 +1,26 @@
+# winget packages (winget IDs, see `winget search <name>`).
+# One package per line. Comments (#) and blank lines are ignored.
+# Install with: .\install.ps1 packages
+
+# --- dotfiles tooling ---
+Git.Git
+Microsoft.PowerShell        # pwsh 7: WezTerm's default shell and the profile in powershell/
+
+# --- 1Password (SSH agent + commit signing) ---
+AgileBits.1Password
+AgileBits.1Password.CLI
+
+# --- shared dev tools (configs in ../shared, see links.txt) ---
+wez.wezterm.nightly         # nightly, same as the Mac (wezterm@nightly)
+Neovim.Neovim
+Starship.Starship
+eza-community.eza           # `ls` replacement, aliased in the PowerShell profile
+BurntSushi.ripgrep.MSVC     # neovim: grep pickers
+sharkdp.fd                  # neovim: file pickers
+OpenJS.NodeJS.LTS           # neovim: Mason installs many LSPs/formatters via npm; nvim-lint uses npx
+7zip.7zip                   # neovim: Mason unpacks downloads
+equalsraf.win32yank         # neovim: system clipboard provider
+tree-sitter.tree-sitter-cli # neovim: nvim-treesitter parser builds
+Microsoft.DotNet.SDK.10     # neovim: easy-dotnet / csharp_ls
+# C compiler for the treesitter parsers. The VC++ workload is added by install.ps1 (see BUILD_TOOLS_ARGS).
+Microsoft.VisualStudio.2022.BuildTools

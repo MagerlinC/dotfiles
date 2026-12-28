@@ -1,6 +1,6 @@
-# Configs shared with the Mac, living at the repo root. Linked by ./link.sh (or ./link.sh shared).
-# Format: <path relative to repo root>  <path relative to $HOME>
-# Mac-side equivalents are in ../bin/setup-symlinks.sh.
+# Configs shared with the Mac/Windows, living in ../shared. Linked by ./link.sh (or ./link.sh shared).
+# Format: <path relative to ../shared>  <path relative to $HOME>
+# Mac-side equivalents are in ../macos/bin/setup-symlinks.sh, Windows-side in ../windows/links.txt.
 
 nvim           .config/nvim
 tmux           .config/tmux

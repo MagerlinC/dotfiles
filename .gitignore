@@ -4,4 +4,4 @@ VSCode/workspaceStorage/
 
 .env
 
-tmux/plugins/
+shared/tmux/plugins/

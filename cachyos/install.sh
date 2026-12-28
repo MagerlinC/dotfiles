@@ -14,7 +14,7 @@
 set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(dirname "$DOTFILES")"   # shared (Mac + Linux) files live here
+SHARED="$(dirname "$DOTFILES")/shared"   # files shared with the Mac/Windows live here
 
 # Print package names from a list file, stripping comments and blank lines.
 read_list() { sed -e 's/#.*//' -e 's/[[:space:]]*$//' -e '/^$/d' "$1"; }
@@ -127,11 +127,11 @@ EOF
     echo "    godot -> $bin"
 }
 
-# tmux plugin manager (tpm) + plugins, using the shared script from the repo root.
+# tmux plugin manager (tpm) + plugins, using the script in ../shared.
 setup_tmux_plugins() {
     if [[ -d "$HOME/.config/tmux/plugins/tpm" ]]; then return 0; fi
     echo "==> Installing tmux plugins"
-    zsh "$REPO_ROOT/bin/install-tmux-plugins.sh"
+    zsh "$SHARED/bin/install-tmux-plugins.sh"
 }
 
 case "${1:-all}" in
