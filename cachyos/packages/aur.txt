@@ -3,6 +3,7 @@
 
 1password              # desktop app (install.sh imports 1Password's signing key first)
 1password-cli          # `op` command; also enables CLI <-> desktop app integration
+t3code-bin             # T3 Code: desktop app for running local coding agents
 
 # --- gaming tools ---
 rusty-path-of-building # Path of Building (PoE 1 + 2), native runner; PoB itself self-updates in-app

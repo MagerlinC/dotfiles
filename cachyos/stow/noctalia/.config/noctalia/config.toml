@@ -23,6 +23,9 @@ thickness = 35
     opacity = 1.0
     padding = 6.0
 
+[plugins]
+enabled = [ "noctalia/screen_recorder" ]
+
 [shell]
 clipboard_image_action_command = "swash --stdin --name \"swash-$(date +'%Y-%m-%d_%H:%M:%S').png\""
 launch_apps_as_systemd_services = true

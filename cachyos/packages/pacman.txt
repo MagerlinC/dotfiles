@@ -10,6 +10,7 @@ paru
 # --- desktop plumbing ---
 hyprpolkitagent        # polkit agent: needed for 1Password "unlock with system auth" and GUI sudo prompts
 swash                  # screenshot annotator; Noctalia pipes Super+P shots into it (also pulled in by cachyos-hypr-noctalia)
+gpu-screen-recorder    # backend for Noctalia's screen_recorder plugin (Super+V)
 hyprpicker             # color picker (Super+Shift+C)
 
 # --- gaming ---

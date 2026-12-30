@@ -139,8 +139,12 @@ hl.bind(mainMod .. " + SHIFT + C", hl.dsp.exec_cmd("hyprpicker -a -n"))
 -- Theming and Wallpaper
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(noctCall .. "panel-toggle wallpaper"))
 
--- Clipboard
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(noctCall .. "panel-toggle clipboard"))
+-- Screen recording (Noctalia screen_recorder plugin): opens the monitor/window picker, press again to stop.
+-- Saves to ~/Videos/Recordings.
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(noctCall .. "plugin noctalia/screen_recorder:service all toggle"))
+
+-- Clipboard history
+hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd(noctCall .. "panel-toggle clipboard"))
 
 -- Notifications
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center notifications"))

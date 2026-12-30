@@ -98,6 +98,9 @@ Anything that was in the way when linking is moved to `~/.dotfiles-backup/<times
 - **Screenshots** — Noctalia captures, `swash` annotates (bindings in `hypr/config/binds.lua`; no Print key).
   `Super+P` copies a region to the clipboard. `Super+Alt+P` window · `Super+Ctrl+P` monitor open the shot in swash.
   Add `Shift` to any of them to copy + save to `~/Pictures/Screenshots` without the editor. `Super+Shift+C` picks a color.
+- **Screen recording** — Noctalia's official `screen_recorder` plugin on top of `gpu-screen-recorder`. `Super+V` opens the
+  monitor/window picker and starts recording, `Super+V` again stops and saves to `~/Videos/Recordings`.
+  Clipboard history is on `Super+Shift+V`.
 - **Zen browser** — `zen-browser-bin` from the cachyos repo (prebuilt). Default browser via `system/default-apps.txt`,
   `BROWSER` in `uwsm/env`, and `BROWSER` in `hypr/config/variables.lua` (Super+W).
   `mimeapps.list` itself is not symlinked: apps rewrite it in place, which would replace the link with a plain file.
